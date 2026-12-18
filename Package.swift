@@ -1,33 +1,52 @@
 // swift-tools-version: 5.9
-
+// Public Package.swift for the BINARY OtplessBM release. Rendered by release/make-release.sh
+// (the version, checksum and repo name are filled in) and published to the public repo(s).
 import PackageDescription
 
 let package = Package(
     name: "OtplessBM",
     platforms: [
-        .iOS(.v13),
-        .tvOS(.v16)
+        .iOS(.v15)
     ],
     products: [
-        .library(
-            name: "OtplessBM",
-            targets: ["OtplessBM"]
-        ),
+        // Core: the prebuilt binary + its privacy manifest
+        .library(name: "OtplessBM", targets: ["OtplessBM", "OtplessBMResources"]),
+        // Optional add-ons: only apps that add them get the Facebook / Google SDKs
+        .library(name: "OtplessBMFacebook", targets: ["OtplessBMFacebook"]),
+        .library(name: "OtplessBMGoogle", targets: ["OtplessBMGoogle"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/otpless-tech/otpless-event-io-ios.git", from: "1.0.0")
+        .package(url: "https://github.com/facebook/facebook-ios-sdk.git", from: "17.0.0"),
+        .package(url: "https://github.com/google/GoogleSignIn-iOS.git", from: "9.0.0"),
     ],
     targets: [
-        .target(
+        .binaryTarget(
             name: "OtplessBM",
+            url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk/releases/download/4.0.0/OtplessBM-4.0.0.xcframework.zip",
+            checksum: "6294456e41eefd415daa6c66c7bb9c3f8ce744458c1e4de4f3fa9db3d442a295"
+        ),
+        // Carries Apple's privacy manifest for the binary (a static binary target can't carry resources)
+        .target(
+            name: "OtplessBMResources",
+            path: "Sources/OtplessBMResources",
+            resources: [.copy("PrivacyInfo.xcprivacy")]
+        ),
+        .target(
+            name: "OtplessBMFacebook",
             dependencies: [
-                .product(name: "OtplessEventIO", package: "otpless-event-io-ios")
-            ]
+                "OtplessBM",
+                .product(name: "FacebookCore", package: "facebook-ios-sdk"),
+                .product(name: "FacebookLogin", package: "facebook-ios-sdk"),
+            ],
+            path: "Addons/OtplessBMFacebook"
         ),
-        .testTarget(
-            name: "OtplessBMTests",
-            dependencies: ["OtplessBM"]
+        .target(
+            name: "OtplessBMGoogle",
+            dependencies: [
+                "OtplessBM",
+                .product(name: "GoogleSignIn", package: "GoogleSignIn-iOS"),
+            ],
+            path: "Addons/OtplessBMGoogle"
         ),
-    ],
-    swiftLanguageVersions: [.v5]
+    ]
 )

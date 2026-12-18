@@ -1,20 +1,12 @@
+# Build products: the binaries are attached to GitHub Releases, never committed
+*.xcframework
+*.zip
+
+# Xcode / Swift Package Manager
+.swiftpm/
+.build/
+xcuserdata/
+DerivedData/
+
 # macOS
 .DS_Store
-.build
-
-# Claude Code / agent session artifacts
-CLAUDE.md
-docs/
-
-# IDE / editor state
-.idea/
-
-# Xcode per-user data
-xcuserdata/
-*.xcuserstate
-
-# Python virtualenv for scripts/
-scripts/env/
-# Whitelabel tool: xcframework output and Xcode package state (swift run --package-path whitelabel whitelabel)
-whitelabel/build/
-whitelabel/.swiftpm/

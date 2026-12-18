@@ -1,61 +1,43 @@
 # OTPLESS iOS Headless SDK
 
-The OTPLESS iOS Headless SDK empowers developers to integrate seamless, passwordless authentication into iOS applications using custom user interfaces. This SDK provides the flexibility to design tailored authentication flows while leveraging OTPLESS's robust backend services.
+The OTPLESS iOS Headless SDK lets you add passwordless authentication (OTP, magic link, WhatsApp, silent network authentication, social logins and passkeys) to your iOS app with your own user interface.
 
-For comprehensive integration details and advanced configurations, refer to the [OTPLESS iOS Headless SDK Documentation](https://otpless.com/docs/frontend-sdks/app-sdks/ios/new/headless/headless). 
+The SDK is distributed as a prebuilt, static binary (`OtplessBM.xcframework`).
 
-## Key Features
-
-- **Custom UI Integration**: Design and implement your own authentication interfaces.
-- **Multiple Authentication Channels**: Support for various methods including phone number, email, and social logins.
-- **Enhanced Security**: Utilize OTPLESS's secure backend for reliable authentication.
+For the full integration guide, see the [OTPLESS iOS Headless SDK documentation](https://otpless.com/docs/frontend-sdks/app-sdks/ios/new/headless/headless).
 
 ## Requirements
 
-- **iOS 13.0** or later
-- **Xcode 12.0** or later
-- **Swift 5.5** or later
+- **iOS 15.0** or later
+- **Xcode 26.6** or later
 
 ## Installation
 
-You can integrate the OTPLESS iOS Headless SDK into your project using either CocoaPods or Swift Package Manager (SPM).
+### Swift Package Manager
+
+1. In Xcode, choose **File > Add Package Dependencies…**
+2. Enter the repository URL:
+
+   ```
+   https://github.com/otpless-tech/otpless-headless-iOS-sdk
+   ```
+
+3. Choose **Exact Version** `4.0.0` (or **Up to Next Major Version** from `4.0.0`).
+4. Add the products your app needs:
+
+   | Product | Add it when |
+   |---|---|
+   | `OtplessBM` | always (the SDK) |
+   | `OtplessBMFacebook` | you use native Facebook login (brings in the Facebook SDK) |
+   | `OtplessBMGoogle` | you use native Google sign-in (brings in Google Sign-In) |
 
 ### CocoaPods
 
-1. **Add the SDK to Your Podfile**:
+OtplessBM 4.0.0 isn't on CocoaPods yet. Apps using CocoaPods stay on 3.x for now; use Swift Package Manager to get 4.0.0.
 
-   ```ruby
-   pod 'OtplessBM/Core', 'latest_version'
-   ```
+## Integration
 
-   Replace `'latest_version'` with the latest version of the SDK.
-
-2. **Install the Pod**:
-
-   ```bash
-   pod repo update
-   pod install
-   ```
-
-
-### Swift Package Manager (SPM)
-
-1. **Add the Package Dependency**:
-
-   - In Xcode, navigate to `File > Swift Packages > Add Package Dependency`.
-   - Enter the repository URL:
-
-     ```
-     https://github.com/otpless-tech/otpless-headless-iOS-sdk
-     ```
-
-   - Use the exact version and complete the integration.
-
-## Integration Steps
-
-1. **Configure `Info.plist`**:
-
-   Add the following configurations to your project's `Info.plist` file:
+1. **Configure `Info.plist`**
 
    ```xml
    <key>CFBundleURLTypes</key>
@@ -81,12 +63,9 @@ You can integrate the OTPLESS iOS Headless SDK into your project using either Co
    </array>
    ```
 
+   Replace `YOUR_APP_ID_IN_LOWERCASE` with your App ID from the OTPLESS dashboard, in lowercase.
 
-   Replace `YOUR_APP_ID_IN_LOWERCASE` with your actual App ID in lowercase, as provided in your OTPLESS dashboard.
-
-2. **Handle URL Redirection**:
-
-   Implement the following method in your `AppDelegate` to manage URL redirections:
+2. **Handle the redirect** in your `AppDelegate`:
 
    ```swift
    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
@@ -99,10 +78,7 @@ You can integrate the OTPLESS iOS Headless SDK into your project using either Co
    }
    ```
 
-
-3. **Initialize OTPLESS**:
-
-   In your view controller, import the SDK and initialize it:
+3. **Initialise the SDK** and set the response delegate:
 
    ```swift
    import OtplessBM
@@ -114,21 +90,28 @@ You can integrate the OTPLESS iOS Headless SDK into your project using either Co
            Otpless.shared.setResponseDelegate(self)
        }
 
-       // Implement OtplessResponseDelegate methods here
-   }
-   ```
-
-
-   Replace `YOUR_APP_ID` with your actual App ID from the OTPLESS dashboard.
-
-4. **Handle Authentication Responses**:
-
-   Conform to the `OtplessResponseDelegate` protocol to manage authentication callbacks:
-
-   ```swift
-   extension YourViewController: OtplessResponseDelegate {
-       func onOtplessResponse(response: OtplessResponse) {
-           // Handle successful authentication response
+       func onResponse(_ response: OtplessResponse) {
+           // Handle the authentication response
        }
    }
    ```
+
+   Replace `YOUR_APP_ID` with your App ID from the OTPLESS dashboard.
+
+See the [documentation](https://otpless.com/docs/frontend-sdks/app-sdks/ios/new/headless/headless) for starting authentication, the response types, and the Facebook / Google setup.
+
+## Facebook and Google login
+
+Native Facebook login and Google sign-in are optional add-ons: add the `OtplessBMFacebook` and/or `OtplessBMGoogle` products. Native login also needs Facebook / Google enabled for your app in the OTPLESS dashboard. Without the add-on or that setting, the login uses the web flow instead.
+
+## SIM binding
+
+SMS SIM binding runs inside the normal `start(withRequest:)` flow when it's enabled for your app; the iOS 27 SIM check is available through `checkSimBinding()` and related APIs. See [SIM_BINDING.md](SIM_BINDING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+See [LICENSE](LICENSE).

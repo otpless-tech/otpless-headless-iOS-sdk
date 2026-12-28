@@ -23,7 +23,7 @@ let package = Package(
         .binaryTarget(
             name: "OtplessBM",
             url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk/releases/download/4.0.1/OtplessBM-4.0.1.xcframework.zip",
-            checksum: "86212ad43a7f2e8b674537d823130438b94637e0951d85534c3221349b5071e8"
+            checksum: "fa0fe7ff528fb1380839975c4e584a9eb6d667e8b8545ee51cb9806d9059dc13"
         ),
         // Carries Apple's privacy manifest for the binary (a static binary target can't carry resources)
         .target(

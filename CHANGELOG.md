@@ -1,4 +1,7 @@
 ## 4.0.1 (28th December 2026)
+### This SDK has moved
+- **Please switch to [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release).** It is the same SDK, and your code does not change: only the package URL does. From this version, Xcode shows a deprecation warning with the new URL where your Swift code uses `Otpless`. The SDK works as before. If your project treats warnings as errors, switch to the new URL before updating.
+
 ### Fixes
 - **The Facebook SDK can now be version 17, 18 or 19** (was 17 only). With 4.0.0, Swift Package Manager failed with "Dependencies could not be resolved" in any app that also needs Facebook SDK 18 or 19 (for example through `facebook_app_events`), even if the app doesn't use `OtplessBMFacebook`.
 - **Google Sign-In can now be version 9 or 10** (was 9 only). With 4.0.0, Swift Package Manager also failed to resolve in apps that use Firebase 13 or need Google Sign-In 10, even if the app doesn't use `OtplessBMGoogle`.

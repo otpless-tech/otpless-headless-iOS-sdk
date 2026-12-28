@@ -1,5 +1,10 @@
 # OTPLESS iOS Headless SDK
 
+> [!IMPORTANT]
+> **This SDK has moved to [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release).** It is the same SDK, and your code does not change. New versions will be published there.
+>
+> To switch in Xcode: **Package Dependencies** → remove `otpless-headless-iOS-sdk` → add `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release` → add the same products to your target (`OtplessBM`, and `OtplessBMFacebook` / `OtplessBMGoogle` if you use them).
+
 The OTPLESS iOS Headless SDK lets you add passwordless authentication (OTP, magic link, WhatsApp, silent network authentication, social logins and passkeys) to your iOS app with your own user interface.
 
 The SDK is distributed as a prebuilt, static binary (`OtplessBM.xcframework`).

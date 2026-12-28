@@ -22,7 +22,7 @@ For the full integration guide, see the [OTPLESS iOS Headless SDK documentation]
    https://github.com/otpless-tech/otpless-headless-iOS-sdk
    ```
 
-3. Choose **Exact Version** `4.0.0` (or **Up to Next Major Version** from `4.0.0`).
+3. Choose **Exact Version** `4.0.1` (or **Up to Next Major Version** from `4.0.1`).
 4. Add the products your app needs:
 
    | Product | Add it when |
@@ -33,7 +33,7 @@ For the full integration guide, see the [OTPLESS iOS Headless SDK documentation]
 
 ### CocoaPods
 
-OtplessBM 4.0.0 isn't on CocoaPods yet. Apps using CocoaPods stay on 3.x for now; use Swift Package Manager to get 4.0.0.
+OtplessBM 4.x is available through Swift Package Manager only. Apps using CocoaPods stay on 3.1.1.
 
 ## Integration
 

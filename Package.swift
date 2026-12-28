@@ -16,14 +16,14 @@ let package = Package(
         .library(name: "OtplessBMGoogle", targets: ["OtplessBMGoogle"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/facebook/facebook-ios-sdk.git", from: "17.0.0"),
-        .package(url: "https://github.com/google/GoogleSignIn-iOS.git", from: "9.0.0"),
+        .package(url: "https://github.com/facebook/facebook-ios-sdk.git", "17.0.0"..<"20.0.0"),
+        .package(url: "https://github.com/google/GoogleSignIn-iOS.git", "9.0.0"..<"11.0.0"),
     ],
     targets: [
         .binaryTarget(
             name: "OtplessBM",
-            url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk/releases/download/4.0.0/OtplessBM-4.0.0.xcframework.zip",
-            checksum: "6294456e41eefd415daa6c66c7bb9c3f8ce744458c1e4de4f3fa9db3d442a295"
+            url: "https://github.com/otpless-tech/otpless-headless-iOS-sdk/releases/download/4.0.1/OtplessBM-4.0.1.xcframework.zip",
+            checksum: "f8f9c9bcd3983418bd379d3a1994ce0f9f9cdf066621b952393a55e7ca49200d"
         ),
         // Carries Apple's privacy manifest for the binary (a static binary target can't carry resources)
         .target(

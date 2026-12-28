@@ -11,13 +11,8 @@
 import UIKit
 @_spi(OtplessAddon) import OtplessBM
 
-#if canImport(FBSDKLoginKit)        // CocoaPods
-import FBSDKCoreKit
-import FBSDKLoginKit
-#else                               // Swift Package Manager
 import FacebookCore
 import FacebookLogin
-#endif
 
 @objc(OtplessBMFacebookAuth)
 final class FacebookAuth: NSObject, FacebookAuthProtocol {

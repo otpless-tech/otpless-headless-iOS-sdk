@@ -1,3 +1,17 @@
+## 4.0.1 (28th December 2026)
+### Fixes
+- **The Facebook SDK can now be version 17, 18 or 19** (was 17 only). With 4.0.0, Swift Package Manager failed with "Dependencies could not be resolved" in any app that also needs Facebook SDK 18 or 19 (for example through `facebook_app_events`), even if the app doesn't use `OtplessBMFacebook`.
+- **Google Sign-In can now be version 9 or 10** (was 9 only). With 4.0.0, Swift Package Manager also failed to resolve in apps that use Firebase 13 or need Google Sign-In 10, even if the app doesn't use `OtplessBMGoogle`.
+
+### Changes
+- **OtplessBM 4.x is available through Swift Package Manager only.** The `OtplessBM.podspec` in the 4.0.0 GitHub repo is removed. Apps on CocoaPods stay on 3.1.1.
+- The "Facebook / Google support not installed" errors now name only the Swift Package Manager product to add.
+
+### Notes
+- **Use Facebook SDK 19.1.0 or newer if you are on 18.1.0 or later.** Facebook SDK 18.1.0 to 19.0.1 has a bug, fixed by Facebook in 19.1.0, that can stop an app from launching on iOS 17 and 18 after an App Store update ([facebook-ios-sdk #3997](https://github.com/meta/facebook-ios-sdk/issues/3997)). Check the `facebook-ios-sdk` version in your app's `Package.resolved`.
+
+No public API changes.
+
 ## 4.0.0 (18th December 2026)
 ### Breaking changes
 - OtplessBM now ships as a prebuilt, static binary (`OtplessBM.xcframework`) instead of source code. The existing public API is unchanged.

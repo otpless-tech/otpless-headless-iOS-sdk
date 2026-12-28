@@ -1,5 +1,10 @@
 # OTPLESS iOS Headless SDK
 
+> [!IMPORTANT]
+> **This SDK has moved to [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release).** It is the same SDK, and your code does not change. New versions will be published there.
+>
+> To switch in Xcode: **Package Dependencies** → remove `otpless-headless-iOS-sdk` → add `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release` → add the same products to your target (`OtplessBM`, and `OtplessBMFacebook` / `OtplessBMGoogle` if you use them).
+
 The OTPLESS iOS Headless SDK lets you add passwordless authentication (OTP, magic link, WhatsApp, silent network authentication, social logins and passkeys) to your iOS app with your own user interface.
 
 The SDK is distributed as a prebuilt, static binary (`OtplessBM.xcframework`).
@@ -22,7 +27,7 @@ For the full integration guide, see the [OTPLESS iOS Headless SDK documentation]
    https://github.com/otpless-tech/otpless-headless-iOS-sdk
    ```
 
-3. Choose **Exact Version** `4.0.0` (or **Up to Next Major Version** from `4.0.0`).
+3. Choose **Exact Version** `4.0.1` (or **Up to Next Major Version** from `4.0.1`).
 4. Add the products your app needs:
 
    | Product | Add it when |
@@ -33,7 +38,7 @@ For the full integration guide, see the [OTPLESS iOS Headless SDK documentation]
 
 ### CocoaPods
 
-OtplessBM 4.0.0 isn't on CocoaPods yet. Apps using CocoaPods stay on 3.x for now; use Swift Package Manager to get 4.0.0.
+OtplessBM 4.x is available through Swift Package Manager only. Apps using CocoaPods stay on 3.1.1.
 
 ## Integration
 
